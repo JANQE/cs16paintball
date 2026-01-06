@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS 1.6 Paintball | FLEXI</title>
+<style>
+:root{
+  --main:#00ffcc;
+  --accent:#ff0055;
+  --bg:#010101;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:white;
+  overflow-x:hidden;
+}
+canvas{position:fixed;top:0;left:0;z-index:0;}
+nav{
+  position:fixed;width:100%;top:0;
+  display:flex;justify-content:space-between;
+  padding:18px 50px;background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(12px);z-index:10;
+}
+nav span{
+  color:var(--main);font-weight:800;font-size:1.5em;
+  animation:neonPulse 2s infinite alternate;
+}
+@keyframes neonPulse{
+  0%{text-shadow:0 0 10px var(--main),0 0 20px var(--main);}
+  100%{text-shadow:0 0 30px var(--main),0 0 50px var(--main);}
+}
+nav a{color:white;margin-left:25px;text-decoration:none;opacity:0.85;transition:.3s;}
+nav a:hover{color:var(--main);}
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:140px 20px 60px;position:relative; z-index:1;
+}
+.hero h1{
+  font-size:4em;color:var(--main);text-shadow:0 0 40px rgba(0,255,204,0.5);
+  animation:fadeIn 2s ease;
+}
+.hero p{
+  margin-top:10px;font-size:1.3em;opacity:0.9;
+  animation:fadeIn 2s ease 0.5s; animation-fill-mode:forwards;
+}
+@keyframes fadeIn{0%{opacity:0;transform:translateY(-20px);}100%{opacity:1;transform:translateY(0);}}
+.panel{
+  max-width:700px;margin:50px auto;padding:45px;background:rgba(255,255,255,0.06);
+  border-radius:25px;box-shadow:0 0 60px rgba(0,255,204,0.25);backdrop-filter:blur(4px);
+  position:relative;z-index:2;opacity:0;transform:scale(0.8);transition:.6s;
+}
+.panel.show{
+  opacity:1;transform:scale(1);
+  animation:panelPop 0.5s ease forwards;
+}
+@keyframes panelPop{0%{opacity:0;transform:scale(0.5) rotate(-5deg);}100%{opacity:1;transform:scale(1) rotate(0deg);}}
+.ip{font-size:1.6em;margin:20px 0; word-break:break-all;}
+button{
+  padding:16px 40px;background:var(--main); border:none; border-radius:14px;
+  font-size:17px;font-weight:700;cursor:pointer; transition:.3s; margin-top:10px;
+}
+button:hover{transform:scale(1.1); box-shadow:0 0 35px var(--main);}
+.badges{display:flex; justify-content:center; gap:20px; margin-top:25px; flex-wrap:wrap;}
+.badges div{
+  padding:12px 22px; border-radius:25px; background:rgba(0,255,204,0.15); font-size:14px;
+  transition:.3s; cursor:pointer;
+}
+.badges div:hover{
+  background:rgba(0,255,204,0.35); transform:scale(1.1) rotate(-2deg);
+}
+.socials{margin-top:25px; display:flex; justify-content:center; gap:20px;}
+.socials a{
+  text-decoration:none; padding:12px 20px; border-radius:12px; background:rgba(0,255,204,0.15);
+  transition:.3s; color:white; font-weight:600;
+}
+.socials a:hover{
+  background:var(--main); color:black; transform:scale(1.1) rotate(-1deg);
+}
+.footer{
+  text-align:center;padding:30px;font-size:14px;opacity:0.8;position:relative; z-index:2;
+  animation:fadeIn 3s ease;
+}
+.online-status{
+  margin-top:15px; font-size:16px; color:var(--accent); animation:statusPulse 1.5s infinite alternate;
+}
+@keyframes statusPulse{
+  0%{text-shadow:0 0 5px var(--accent);}
+  100%{text-shadow:0 0 20px var(--accent);}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<nav>
+  <span>🎯 CS 1.6 PAINTBALL</span>
+  <div>
+    <a href="#">Support (Coming Soon)</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>PAINTBALL LEGENDS</h1>
+  <p>Owned & Managed by <b>FLEXI</b> | Web by <b>JANQE</b></p>
+  <button onclick="revealPanel()">Reveal Server Info</button>
+
+  <div class="panel" id="panel">
+    <h2>Server IP</h2>
+    <div class="ip" id="ip">5.252.102.181:27015</div>
+    <button onclick="copyIP()">Copy IP</button>
+
+    <div class="online-status" id="serverStatus">Players Online: 0 | Map: n/a</div>
+
+    <div class="badges">
+      <div>🟢 Online 24/7</div>
+      <div>⚡ Zero Lag</div>
+      <div>🚫 Anti-Cheat</div>
+      <div>🏆 Competitive</div>
+    </div>
+
+    <div class="socials">
+      <a href="https://discord.gg/KPhHBRcFA" target="_blank">Join Discord</a>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  © 2026 • FLEXI NETWORK • Built by JANQE
+</div>
+
+<script>
+// Copy IP
+function copyIP(){
+  navigator.clipboard.writeText("5.252.102.181:27015");
+  alert("IP copied. See you in-game 🔥");
+}
+
+// Reveal Panel Animation
+function revealPanel(){
+  document.getElementById("panel").classList.add("show");
+}
+
+// Fake server status
+let onlinePlayers = 0;
+const maps = ["de_dust2","cs_office","de_inferno","de_nuke"];
+function updateServer(){
+  onlinePlayers = Math.floor(Math.random()*32);
+  document.getElementById("serverStatus").innerText = `Players Online: ${onlinePlayers} | Map: ${maps[Math.floor(Math.random()*maps.length)]}`;
+}
+setInterval(updateServer, 2500);
+
+// Particles Background
+const canvas = document.getElementById("bg"); const ctx = canvas.getContext("2d");
+canvas.width = innerWidth; canvas.height = innerHeight;
+let particles = [];
+for(let i=0;i<180;i++){
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*3+1,
+    dx: (Math.random()-0.5)*0.6,
+    dy: (Math.random()-0.5)*0.6
+  });
+}
+canvas.addEventListener("mousemove", function(e){
+  particles.push({x:e.clientX, y:e.clientY, r:2+Math.random()*2, dx:(Math.random()-0.5)*0.5, dy:(Math.random()-0.5)*0.5});
+});
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(0,255,204,0.6)";
+    ctx.fill();
+    p.x += p.dx; p.y += p.dy;
+    if(p.x>canvas.width)p.x=0;if(p.x<0)p.x=canvas.width;
+    if(p.y>canvas.height)p.y=0;if(p.y<0)p.y=canvas.height;
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
